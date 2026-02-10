@@ -3,12 +3,12 @@ package courier;
 public class CourierLogin {
     private String login;
     private String password;
-    private String firstName;
+   // private String firstName;
 
-    public CourierLogin(String login, String password, String firstName) {
+    public CourierLogin(String login, String password) {
         this.login = login;
         this.password = password;
-        this.firstName = firstName;
+      //  this.firstName = firstName;
     }
 
     public String getLogin() {
@@ -27,11 +27,11 @@ public class CourierLogin {
         this.password = password;
     }
 
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
+//  public String getFirstName() {
+//        return firstName;
+//    }
+//
+//    public void setFirstName(String firstName) {
+//        this.firstName = firstName;
+//    }
 }

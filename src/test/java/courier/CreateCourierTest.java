@@ -1,6 +1,8 @@
 package courier;
 
 import data.BaseApiTest;
+import io.qameta.allure.Description;
+import io.qameta.allure.junit4.DisplayName;
 import org.junit.Test;
 
 import static data.TestData.*;
@@ -10,8 +12,9 @@ import static org.hamcrest.Matchers.equalTo;
 import static steps.CourierSteps.createCourier;
 
 public class CreateCourierTest extends BaseApiTest {
-    // Тест: успешное создание курьера
     @Test
+    @DisplayName("Успешное создание курьера")
+    @Description("Проверка, что курьер создаётся с валидными данными")
     public void testCreateCourierSuccess() {
         CourierModel courier = new CourierModel(
                 getLogin(),
@@ -24,8 +27,10 @@ public class CreateCourierTest extends BaseApiTest {
                 .statusCode(HTTP_CREATED)
                 .body("ok", equalTo(true));
     }
-    // Тест: нельзя создать двух одинаковых курьеров
+    // Добавила аннотации
     @Test
+    @DisplayName("Нельзя создать двух одинаковых курьеров")
+    @Description("Проверка, что система не дает создать курьера с уже существующим логином")
     public void testCantHaveTwoIdenticalCourier() {
 
         CourierModel courier = new CourierModel(
@@ -48,8 +53,9 @@ public class CreateCourierTest extends BaseApiTest {
                 .statusCode(HTTP_CONFLICT)
                 .body("message", containsString("Этот логин уже используется"));
     }
-    //Тест: Нельзя создать курьера БЕЗ логина
     @Test
+    @DisplayName("Нельзя создать курьера без логина")
+    @Description("Проверка, что система возвращает ошибку при попытке создать курьера без логина")
     public void testCantCreateCourierWithoutLogin() {
         CourierModel courier = new CourierModel(
                 null,
@@ -62,8 +68,9 @@ public class CreateCourierTest extends BaseApiTest {
                 .statusCode(HTTP_BAD_REQUEST)
                 .body("message", equalTo("Недостаточно данных для создания учетной записи"));
     }
-    //Тест: нельзя создать курьера БЕЗ пароля
     @Test
+    @DisplayName("Нельзя создать курьера без пароля")
+    @Description("Проверка, что система возвращает ошибку при попытке создать курьера без пароля")
     public void testCantCreateCourierWithoutPassword() {
         CourierModel courier = new CourierModel(
                 getLogin(),

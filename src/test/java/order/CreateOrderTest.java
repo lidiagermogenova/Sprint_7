@@ -1,5 +1,7 @@
 package order;
 
+import io.qameta.allure.Description;
+import io.qameta.allure.junit4.DisplayName;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
@@ -31,6 +33,10 @@ public class CreateOrderTest extends OrderBaseTest {
     }
 
     @Test
+    @DisplayName("Создание заказа")
+    @Description("Тест проверяет возможность создания заказа с различными вариантами цветов самоката. " +
+            "Ожидается успешное создание заказа и получение трек-номера. " +
+            "Тестируются случаи: черный цвет, серый цвет, оба цвета, цвет не указан.")
     public void testCreateOrder() {
         OrderCreate order = new OrderCreate(
                 getOrderFirstName(),

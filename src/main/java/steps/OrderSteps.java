@@ -34,7 +34,7 @@ public class OrderSteps {
                 .extract()
                 .response();
     }
-
+    @Step("Получение информации о заказе по треку: {track}")
     public static io.restassured.response.Response cancelOrder(int track) {
         return io.restassured.RestAssured
                 .given()
