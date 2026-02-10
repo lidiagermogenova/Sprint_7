@@ -1,0 +1,15 @@
+# Maven
+target/
+!target/allure-results/  # КРОМЕ allure-results
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+# Allure
+allure-report/
+# System
+.DS_Store
+Thumbs.db
+# Logs
+*.log
